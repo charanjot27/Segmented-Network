@@ -85,12 +85,12 @@ Full configs: [`configs/router-config.txt`](configs/router-config.txt) · [`conf
 
 | Test | Expected | Result |
 |---|---|---|
-| Guest → HR ping | Blocked by ACL 101 | ✅ `Destination host unreachable` from 192.168.30.1 |
-| Guest → Servers ping | Blocked by ACL 101 | ✅ Blocked |
-| Guest → Engineering ping | Allowed | ✅ Replies, TTL=127 (one routed hop) |
-| HR → Engineering ping | Allowed | ✅ Success |
-| PCs on boot | DHCP lease from correct pool | ✅ 6 bindings across HR/ENG/GUEST pools |
-| `show interfaces trunk` | VLANs 10,20,30,40 forwarding | ✅ Both switches |
+| Guest → HR ping | Blocked by ACL 101 |  `Destination host unreachable` from 192.168.30.1 |
+| Guest → Servers ping | Blocked by ACL 101 | Blocked |
+| Guest → Engineering ping | Allowed |  Replies, TTL=127 (one routed hop) |
+| HR → Engineering ping | Allowed | Success |
+| PCs on boot | DHCP lease from correct pool | 6 bindings across HR/ENG/GUEST pools |
+| `show interfaces trunk` | VLANs 10,20,30,40 forwarding |  Both switches |
 
 Screenshot-by-screenshot walkthrough: [`docs/VERIFICATION.md`](docs/VERIFICATION.md)
 
@@ -106,7 +106,7 @@ Screenshot-by-screenshot walkthrough: [`docs/VERIFICATION.md`](docs/VERIFICATION
 
 ```
 Cisco-Enterprise-Network/
-├── Cisco_Enterprise_Network.pkt   ⭐ the live lab
+├── Cisco_Enterprise_Network.pkt    the live lab
 ├── README.md
 ├── LICENSE
 ├── docs/
@@ -136,3 +136,4 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 *Built by Charanjot Singh · [GitHub](https://github.com/charanjot27) · [Portfolio](https://charanjot.netlify.app) · [LinkedIn](https://linkedin.com/in/charanjot-singh)*
+    Found this useful? Give the repo a ⭐ 
