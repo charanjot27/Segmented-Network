@@ -1,0 +1,56 @@
+! ============================================================
+! Switch1 (Cisco 2960-24TT)
+! Uplink switch: trunks to CORE-RTR (G0/1) and Switch2 (G0/2)
+! Access ports: PC0 (HR), PC1 (Engineering), PC2 (Guest)
+! ============================================================
+
+hostname Switch1
+
+! ---------- VLAN database ----------
+vlan 10
+ name HR
+vlan 20
+ name Engineering
+vlan 30
+ name Guest
+vlan 40
+ name Servers
+
+! ---------- Access ports ----------
+interface FastEthernet0/1
+ description PC0 - HR
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+
+interface FastEthernet0/2
+ description PC1 - Engineering
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+
+interface FastEthernet0/3
+ description PC2 - Guest
+ switchport mode access
+ switchport access vlan 30
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+
+! ---------- Trunk ports (802.1Q) ----------
+interface GigabitEthernet0/1
+ description Trunk to CORE-RTR G0/0
+ switchport mode trunk
+
+interface GigabitEthernet0/2
+ description Trunk to Switch2 G0/2
+ switchport mode trunk
+
+end

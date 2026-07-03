@@ -1,0 +1,58 @@
+! ============================================================
+! Switch2 (Cisco 2960-24TT)
+! Trunk to Switch1 (G0/2)
+! Access ports: PC3 (HR), PC4 (Engineering), PC5 (Guest),
+!               Server0 (Servers, static IP 192.168.40.10)
+! ============================================================
+
+hostname Switch2
+
+! ---------- VLAN database ----------
+vlan 10
+ name HR
+vlan 20
+ name Engineering
+vlan 30
+ name Guest
+vlan 40
+ name Servers
+
+! ---------- Access ports ----------
+interface FastEthernet0/1
+ description PC3 - HR
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+
+interface FastEthernet0/2
+ description PC4 - Engineering
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+
+interface FastEthernet0/3
+ description PC5 - Guest
+ switchport mode access
+ switchport access vlan 30
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+
+interface FastEthernet0/4
+ description Server0 - Servers (static 192.168.40.10)
+ switchport mode access
+ switchport access vlan 40
+
+! ---------- Trunk port (802.1Q) ----------
+interface GigabitEthernet0/2
+ description Trunk to Switch1 G0/2
+ switchport mode trunk
+
+end

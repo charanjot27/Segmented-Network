@@ -1,0 +1,77 @@
+! ============================================================
+! CORE-RTR (Cisco 2911) - Router-on-a-Stick Configuration
+! Inter-VLAN Routing + DHCP + ACL + SSH
+! ============================================================
+
+hostname CORE-RTR
+
+! ---------- Physical interface (trunk link to Switch1 G0/1) ----------
+interface GigabitEthernet0/0
+ no ip address
+ no shutdown
+
+! ---------- 802.1Q sub-interfaces (one gateway per VLAN) ----------
+interface GigabitEthernet0/0.10
+ description Gateway - VLAN 10 HR
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+
+interface GigabitEthernet0/0.20
+ description Gateway - VLAN 20 Engineering
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+
+interface GigabitEthernet0/0.30
+ description Gateway - VLAN 30 Guest
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ ip access-group 101 in
+
+interface GigabitEthernet0/0.40
+ description Gateway - VLAN 40 Servers
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+
+! ---------- DHCP ----------
+! Reserve the low addresses (gateway + static infrastructure)
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+ip dhcp excluded-address 192.168.30.1 192.168.30.10
+
+ip dhcp pool HR
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 192.168.40.10
+
+ip dhcp pool ENG
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ dns-server 192.168.40.10
+
+ip dhcp pool GUEST
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ dns-server 192.168.40.10
+
+! NOTE: No pool for VLAN 40 - Server0 uses a static IP (192.168.40.10)
+
+! ---------- ACL 101: Guest isolation ----------
+! Deny Guest -> HR, Deny Guest -> Servers, permit everything else.
+! Order matters: first match wins, and every ACL ends in an
+! implicit "deny any" - hence the explicit permit at the end.
+access-list 101 deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+access-list 101 deny ip 192.168.30.0 0.0.0.255 192.168.40.0 0.0.0.255
+access-list 101 permit ip any any
+
+! ---------- Secure remote management (SSH, no Telnet) ----------
+ip domain-name lab.local
+username admin secret Cisco@123
+crypto key generate rsa
+! (choose modulus 1024 or higher when prompted)
+ip ssh version 2
+
+line vty 0 4
+ transport input ssh
+ login local
+
+end
